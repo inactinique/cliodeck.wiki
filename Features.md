@@ -1,6 +1,10 @@
 # ClioDeck Features
 
+**Version**: 1 RC1
+
 This document provides an overview of ClioDeck's main features.
+
+---
 
 ## Bibliography Management
 
@@ -13,6 +17,7 @@ ClioDeck integrates seamlessly with Zotero for bibliography management:
 - **Conflict Resolution**: Three strategies - Remote Wins, Local Wins, or Manual selection
 - **PDF Download**: Automatically download PDFs from Zotero attachments
 - **Collection Selection**: Choose which Zotero collection to sync
+- **Group Support**: Access Zotero group libraries
 
 ### BibTeX Support
 
@@ -45,27 +50,82 @@ Interactive statistics with 4 tabs:
 - **Publications**: Top journals, yearly distribution histogram
 - **Timeline**: Cumulative and annual publication trends
 
+---
+
+## Primary Sources (Tropy Integration)
+
+ClioDeck integrates with [Tropy](https://tropy.org/) for managing primary sources:
+
+- **Import Tropy Projects**: Read `.tropy` packages and `.tpy` databases
+- **Metadata Sync**: Import title, date, creator, archive, collection, tags
+- **Transcription Support**: Import transcriptions from Tropy notes, OCR (Tesseract), or Transkribus
+- **Unified RAG**: Search both secondary sources (PDFs) and primary sources (Tropy) together
+- **Auto-sync**: Detect changes in Tropy files and propose re-synchronization
+- **OCR Pipeline**: Built-in Tesseract.js for images without transcription
+
+---
+
 ## AI-Powered Research Assistant
 
 ### RAG (Retrieval-Augmented Generation)
 
-- **Semantic Search**: Query your indexed PDFs using natural language
+- **Semantic Search**: Query your indexed PDFs and primary sources using natural language
 - **Context Retrieval**: Automatically retrieves relevant passages from your corpus
 - **Source Citations**: Every answer includes references to source documents
+- **Multi-source Search**: Combines results from PDFs and Tropy sources
 - **Configurable Parameters**: Adjust topK, similarity threshold, chunking strategy
+- **Query Embedding Cache**: Optimized performance with LRU cache (500 entries, 60s TTL)
+- **Context Compression**: Reduce token usage while preserving relevance
 
 ### LLM Integration
 
-- **Ollama Support**: Use local LLMs via Ollama
-- **Claude/OpenAI**: Connect to cloud LLM providers
-- **Embedded LLM**: Download and run small models directly (Qwen 0.5B, 1.5B)
-- **System Prompts**: Customizable system prompts in French or English
+- **Ollama Support**: Use local LLMs via Ollama (default: gemma2:2b)
+- **Embedded LLM**: Download and run models directly (Qwen2.5-0.5B, 1.5B) for offline use
+- **Auto Fallback**: Automatically switches between Ollama and embedded model
+- **Claude/OpenAI**: Connect to cloud LLM providers (optional)
+- **System Prompts**: Customizable system prompts in French, English, and German
+
+### Hybrid Search
+
+- **HNSW Index**: Fast approximate nearest neighbor search
+- **BM25 Search**: Keyword-based search for proper nouns and acronyms
+- **RRF Fusion**: Reciprocal Rank Fusion combining both approaches
+- **Multilingual Support**: Query expansion for French-English academic terms
 
 ### Topic Modeling (Optional)
 
 - **BERTopic Integration**: Identify main themes in your corpus
+- **Topic Timeline**: Visualize theme evolution over time
 - **Python Environment**: Isolated Python venv for dependencies
 - **Optional Feature**: Install only if needed
+
+---
+
+## Corpus Analysis
+
+### Knowledge Graph
+
+- **Document Network**: Visualize relationships between documents
+- **Citation Links**: Track internal citations within your corpus
+- **Similarity Edges**: Connect semantically similar documents
+- **Community Detection**: Identify document clusters (Louvain algorithm)
+- **Interactive Exploration**: ForceAtlas2 layout with zoom and pan
+
+### Textometrics
+
+- **Word Frequencies**: Most common words (stopwords removed)
+- **N-grams**: Bigrams and trigrams analysis
+- **Lexical Richness**: Type-Token Ratio and vocabulary metrics
+- **TF-IDF**: Characteristic words identification
+
+### Similarity Finder
+
+- **Document Comparison**: Compare your text with indexed sources
+- **Segment Analysis**: Analyze by section, paragraph, or sentence
+- **Recommendations**: Get relevant source suggestions for each segment
+- **Smart Cache**: Hash-based caching for performance
+
+---
 
 ## Document Editing
 
@@ -75,19 +135,37 @@ Interactive statistics with 4 tabs:
 - **Citation Autocomplete**: Type `@` to insert citations from bibliography
 - **Footnotes**: Visual styling for footnotes in both dark and light themes
 - **Live Preview**: See formatted output as you type
+- **Auto-save**: Periodic saving with draft recovery
 
 ### Export Options
 
 - **PDF Export**: Generate professional PDFs via Pandoc/LaTeX
-- **Word Export**: Export to .docx format
+- **Word Export**: Export to .docx format with template support
 - **Beamer Presentations**: Create slides from markdown (presentation projects)
+- **RevealJS**: Generate interactive web presentations
+
+---
+
+## Research Journal
+
+- **Session Tracking**: Track research sessions and activities
+- **Chat History**: Review past conversations with the AI assistant
+- **Timeline View**: Visualize activity over time
+- **Context Recovery**: Resume previous conversations
+- **Date/Time Display**: Sessions show both date and time
+- **Filter Empty Sessions**: Hide sessions without activity
+
+---
 
 ## Project Management
 
 - **Project Types**: Article, Book, or Presentation projects
 - **Recent Projects**: Quick access to recently opened projects
-- **Project Settings**: CSL styles, Beamer themes
+- **Project Settings**: CSL styles, Beamer themes, export options
 - **Database Actions**: Purge, rebuild, and optimize project database
+- **Per-project Configuration**: Independent settings for each project
+
+---
 
 ## User Interface
 
@@ -103,21 +181,34 @@ Interactive statistics with 4 tabs:
 - **Auto-detection**: Detects system language on first launch
 - **Menu Translations**: Complete localization including menus
 
-### Research Journal
-
-- **Session Tracking**: Track research sessions and activities
-- **Chat History**: Review past conversations with the AI assistant
-- **Date/Time Display**: Sessions show both date and time
-- **Filter Empty Sessions**: Hide sessions without activity
+---
 
 ## Technical Features
 
 ### Vector Database
 
-- **HNSW Index**: Fast approximate nearest neighbor search
-- **BM25 Search**: Hybrid search combining semantic and keyword matching
+- **HNSW Index**: Fast approximate nearest neighbor search (hnswlib-node)
+- **BM25 Index**: Sparse search for keywords (natural.js)
 - **SQLite Storage**: Persistent storage for chunks and metadata
-- **Chunking Strategies**: CPU-optimized, standard, or large chunk configurations
+- **Separate Stores**: Independent databases for PDFs and primary sources
+
+### Chunking Strategies
+
+| Strategy | Chunk Size | Overlap | Use Case |
+|----------|-----------|---------|----------|
+| **cpuOptimized** | 300 words | 50 | Modest machines (8GB RAM) |
+| **standard** | 400 words | 75 | Balanced performance |
+| **large** | 500 words | 100 | Maximum precision (16GB+ RAM) |
+
+### RAG Configuration
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| **topK** | 10 | Number of chunks to retrieve |
+| **similarityThreshold** | 0.12 | Minimum score (RRF-optimized) |
+| **useHybridSearch** | true | Combine HNSW + BM25 |
+| **enableQualityFiltering** | true | Filter low-quality chunks |
+| **enableDeduplication** | true | Remove duplicate chunks |
 
 ### Configuration
 
