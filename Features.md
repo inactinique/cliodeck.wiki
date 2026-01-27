@@ -74,8 +74,10 @@ ClioDeck integrates with [Tropy](https://tropy.org/) for managing primary source
 - **Source Citations**: Every answer includes references to source documents
 - **Multi-source Search**: Combines results from PDFs and Tropy sources
 - **Configurable Parameters**: Adjust topK, similarity threshold, chunking strategy
-- **Query Embedding Cache**: Optimized performance with LRU cache (500 entries, 60s TTL)
-- **Context Compression**: Reduce token usage while preserving relevance
+- **Query Embedding Cache**: Optimized performance with LRU cache (200 entries, 30min TTL)
+- **Context Compression**: Multi-level compression (light/medium/aggressive) based on context size
+- **RAG Explanation**: Transparency about retrieval process (chunks used, compression ratio, source types)
+- **Stream Cancellation**: Cancel ongoing generation at any time
 
 ### LLM Integration
 
@@ -87,10 +89,11 @@ ClioDeck integrates with [Tropy](https://tropy.org/) for managing primary source
 
 ### Hybrid Search
 
-- **HNSW Index**: Fast approximate nearest neighbor search
+- **HNSW Index**: Fast approximate nearest neighbor search (~15ms for 50k chunks)
 - **BM25 Search**: Keyword-based search for proper nouns and acronyms
-- **RRF Fusion**: Reciprocal Rank Fusion combining both approaches
-- **Multilingual Support**: Query expansion for French-English academic terms
+- **RRF Fusion**: Reciprocal Rank Fusion combining both approaches (60% dense / 40% sparse)
+- **Multilingual Query Expansion**: Automatic FR↔EN translation for academic terms (e.g., "primary sources" ↔ "sources primaires")
+- **Exact Match Boosting**: Priority for exact keyword matches
 
 ### Topic Modeling (Optional)
 
@@ -131,11 +134,12 @@ ClioDeck integrates with [Tropy](https://tropy.org/) for managing primary source
 
 ### Milkdown Editor
 
-- **WYSIWYG Markdown**: Visual editing with markdown support
+- **WYSIWYG Markdown**: Visual editing with full markdown support (Milkdown)
 - **Citation Autocomplete**: Type `@` to insert citations from bibliography
 - **Footnotes**: Visual styling for footnotes in both dark and light themes
 - **Live Preview**: See formatted output as you type
 - **Auto-save**: Periodic saving with draft recovery
+- **Keyboard Shortcuts**: Standard formatting shortcuts (Ctrl+B, Ctrl+I, etc.)
 
 ### Export Options
 
