@@ -74,7 +74,7 @@ ClioDeck integrates with [Tropy](https://tropy.org/) for managing primary source
 - **Source Citations**: Every answer includes references to source documents
 - **Multi-source Search**: Combines results from PDFs and Tropy sources
 - **Configurable Parameters**: Adjust topK, similarity threshold, chunking strategy
-- **Query Embedding Cache**: Optimized performance with LRU cache (200 entries, 30min TTL)
+- **Query Embedding Cache**: Optimized performance with LRU cache (500 entries, 60min TTL)
 - **Context Compression**: Automatic compression when context exceeds LLM limits
 - **RAG Explanation**: Transparency about retrieval process (chunks used, compression ratio, source types)
 - **Stream Cancellation**: Cancel ongoing generation at any time
