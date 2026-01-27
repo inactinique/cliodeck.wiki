@@ -1,6 +1,6 @@
 # Feature: Similarity Finder - Recommandations bibliographiques contextuelles
 
-**Version**: 1 RC1
+**Version**: 1.0.0-beta.2
 **Status**: Implémenté
 **Dernière mise à jour**: 2026-01-27
 

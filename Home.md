@@ -1,6 +1,6 @@
 # ClioDeck Wiki
 
-**Version**: 1 RC1
+**Version**: 1.0.0-beta.2
 
 Bienvenue sur le wiki de ClioDeck, l'assistant d'écriture pour historiens avec RAG et intégration Zotero/Tropy.
 

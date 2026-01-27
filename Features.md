@@ -1,6 +1,6 @@
 # ClioDeck Features
 
-**Version**: 1 RC1
+**Version**: 1.0.0-beta.2
 
 This document provides an overview of ClioDeck's main features.
 
