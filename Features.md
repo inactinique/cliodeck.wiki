@@ -75,7 +75,7 @@ ClioDeck integrates with [Tropy](https://tropy.org/) for managing primary source
 - **Multi-source Search**: Combines results from PDFs and Tropy sources
 - **Configurable Parameters**: Adjust topK, similarity threshold, chunking strategy
 - **Query Embedding Cache**: Optimized performance with LRU cache (200 entries, 30min TTL)
-- **Context Compression**: Multi-level compression (light/medium/aggressive) based on context size
+- **Context Compression**: Automatic compression when context exceeds LLM limits
 - **RAG Explanation**: Transparency about retrieval process (chunks used, compression ratio, source types)
 - **Stream Cancellation**: Cancel ongoing generation at any time
 
@@ -145,8 +145,6 @@ ClioDeck integrates with [Tropy](https://tropy.org/) for managing primary source
 
 - **PDF Export**: Generate professional PDFs via Pandoc/LaTeX
 - **Word Export**: Export to .docx format with template support
-- **Beamer Presentations**: Create slides from markdown (presentation projects)
-- **RevealJS**: Generate interactive web presentations
 
 ---
 
@@ -165,7 +163,7 @@ ClioDeck integrates with [Tropy](https://tropy.org/) for managing primary source
 
 - **Project Types**: Article, Book, or Presentation projects
 - **Recent Projects**: Quick access to recently opened projects
-- **Project Settings**: CSL styles, Beamer themes, export options
+- **Project Settings**: CSL styles, export options
 - **Database Actions**: Purge, rebuild, and optimize project database
 - **Per-project Configuration**: Independent settings for each project
 
@@ -201,8 +199,8 @@ ClioDeck integrates with [Tropy](https://tropy.org/) for managing primary source
 | Strategy | Chunk Size | Overlap | Use Case |
 |----------|-----------|---------|----------|
 | **cpuOptimized** | 300 words | 50 | Modest machines (8GB RAM) |
-| **standard** | 400 words | 75 | Balanced performance |
-| **large** | 500 words | 100 | Maximum precision (16GB+ RAM) |
+| **standard** | 500 words | 75 | Balanced performance |
+| **large** | 800 words | 100 | Maximum precision (16GB+ RAM) |
 
 ### RAG Configuration
 

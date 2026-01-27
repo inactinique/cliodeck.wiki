@@ -23,7 +23,7 @@ Bienvenue sur le wiki de ClioDeck, l'assistant d'écriture pour historiens avec 
 - [1.7 LLM embarqués](1.7-Embedded-LLM-Guide.md) - Mode hors-ligne avec modèles embarqués
 - [1.8 Analyse de corpus](1.8-Corpus-Analysis-Guide.md) - Knowledge Graph, textométrie, topics
 - [1.9 Journal et historique](1.9-Journal-and-History.md) - Suivi de vos recherches
-- [1.10 Export présentations](1.10-Export-Presentations.md) - Beamer et RevealJS
+- [1.10 Export documents](1.10-Export-Presentations.md) - PDF et Word
 
 ---
 

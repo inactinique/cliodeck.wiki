@@ -43,10 +43,13 @@ L'utilisateur·rice choisit la granularité d'analyse :
 
 | Option | Type | Valeur par défaut | Description |
 |--------|------|-------------------|-------------|
-| `granularity` | enum | `paragraph` | Niveau de découpage |
-| `maxResults` | number | `5` | Nombre max de PDFs par segment |
+| `granularity` | enum | `paragraph` | Niveau de découpage (`section`, `paragraph`, `sentence`) |
+| `maxResults` | number | `5` | Nombre max de PDFs par segment (1-20) |
 | `similarityThreshold` | number | `0.6` | Seuil minimum de similarité (0-1) |
 | `collectionFilter` | string[] | `null` | Restriction à certaines collections Zotero |
+| `sourceType` | enum | `both` | Type de sources à rechercher (`secondary`, `primary`, `both`) |
+| `useReranking` | boolean | `false` | Activer le reranking pour améliorer la pertinence |
+| `useContextualEmbedding` | boolean | `false` | Utiliser des embeddings contextuels |
 
 ### 3. Affichage des résultats
 
@@ -150,6 +153,9 @@ interface SimilarityOptions {
   maxResults: number;
   similarityThreshold: number;
   collectionFilter: string[] | null;
+  sourceType: 'secondary' | 'primary' | 'both';
+  useReranking: boolean;
+  useContextualEmbedding: boolean;
 }
 
 interface TextSegment {
@@ -195,7 +201,6 @@ interface PDFRecommendation {
 ### Accès
 
 1. Dans l'éditeur, cliquez sur **"Trouver des similarités"** dans la barre d'outils
-2. Ou utilisez le raccourci `Ctrl+Shift+F`
 
 ### Configuration
 
