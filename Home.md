@@ -74,8 +74,8 @@ Bienvenue sur le wiki de ClioDeck, l'assistant d'écriture pour historiens avec 
 
 ## Liens utiles
 
-- **Dépôt GitHub** : [github.com/your-repo/cliodeck](https://github.com/your-repo/cliodeck)
-- **Signaler un bug** : [Issues](https://github.com/your-repo/cliodeck/issues)
+- **Dépôt GitHub** : [github.com/inactinique/cliodeck](https://github.com/your-repo/cliodeck)
+- **Signaler un bug** : [Issues](https://github.com/inactinique/cliodeck/issues)
 - **Ollama** : [ollama.ai](https://ollama.ai)
 - **Zotero** : [zotero.org](https://zotero.org)
 - **Tropy** : [tropy.org](https://tropy.org)
