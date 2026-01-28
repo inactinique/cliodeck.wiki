@@ -1,6 +1,6 @@
 # ClioDeck Wiki
 
-**Version**: 1.0.0-beta.2
+**Version**: 1.0.0-rc.1
 
 Bienvenue sur le wiki de ClioDeck, l'assistant d'écriture pour historiens avec RAG et intégration Zotero/Tropy.
 
@@ -58,10 +58,6 @@ Bienvenue sur le wiki de ClioDeck, l'assistant d'écriture pour historiens avec 
 
 - [3. Plan d'implémentation v1.0](3.-Implementation-Plan-‐-ClioDeck-v1.0.md)
 - [3.1 Notes de version BETA 2](3.1-BETA-2-Release-Notes.md)
-- [Changelog](Changelog.md) - Historique des versions
-- [BETA2_NOT_IMPLEMENTED](BETA2_NOT_IMPLEMENTED.md) - Fonctionnalités non implémentées
-- [BETA3_IMPLEMENTATION_SUMMARY](BETA3_IMPLEMENTATION_SUMMARY.md) - Résumé Beta 3
-- [FEATURE_STATUS_BETA2_BACKLOG](FEATURE_STATUS_BETA2_BACKLOG.md) - Backlog Beta 2
 
 ---
 
@@ -74,7 +70,7 @@ Bienvenue sur le wiki de ClioDeck, l'assistant d'écriture pour historiens avec 
 
 ## Liens utiles
 
-- **Dépôt GitHub** : [github.com/inactinique/cliodeck](https://github.com/your-repo/cliodeck)
+- **Dépôt GitHub** : [github.com/inactinique/cliodeck](https://github.com/inactinique/cliodeck)
 - **Signaler un bug** : [Issues](https://github.com/inactinique/cliodeck/issues)
 - **Ollama** : [ollama.ai](https://ollama.ai)
 - **Zotero** : [zotero.org](https://zotero.org)
